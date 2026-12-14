@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Listen to English and Mandarin speech synthesized by LeanTTS from the same reference recording, with 8-step and distilled 4-step sampling.">
+  <title>LeanTTS · Audio examples</title>
+  <link rel="stylesheet" href="./style.css">
+  <script src="./samples.js" defer></script>
+  <script src="./app.js" defer></script>
+  <script src="./streaming.js" defer></script>
+</head>
+<body id="top">
+  <header class="mast wrap">
+    <a class="brand" href="#top"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>LeanTTS</a>
+    <nav aria-label="Page navigation">
+      <a href="#listen">Audio examples</a>
+      <a href="#cpu">CPU results</a>
+      <a href="https://github.com/11Jo17e/LeanTTS" aria-label="LeanTTS source code on GitHub">GitHub <span aria-hidden="true">↗</span></a>
+      <a href="https://huggingface.co/mrjoker17/LeanTTS" aria-label="LeanTTS ONNX model weights on Hugging Face">Hugging Face <span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero wrap" aria-labelledby="title">
+      <div>
+        <h1 id="title">LeanTTS</h1>
+        <p class="hero-subtitle">Streaming speech synthesis from a short voice reference</p>
+        <p class="hero-copy">Hear the same voice in 8-step and distilled 4-step speech, and see how fast both run on a CPU.</p>
+      </div>
+      <figure class="hero-art">
+        <img src="./assets/voice-wave.webp" width="1200" height="688" alt="" fetchpriority="high">
+      </figure>
+    </section>
+
+    <section class="featured wrap" aria-labelledby="featured-heading" hidden>
+      <div class="section-head">
+        <h2 id="featured-heading">Listen first</h2>
+        <a class="browse-link" href="#listen"><span id="browse-text">Browse all examples</span> <span class="browse-arrow" aria-hidden="true">↓</span></a>
+      </div>
+      <article id="featured-comparison" class="comparison" aria-label="Featured English audio comparison"></article>
+    </section>
+
+    <section class="listen wrap" id="listen" aria-labelledby="listen-heading">
+      <div class="section-head">
+        <h2 id="listen-heading">Seed-TTS audio examples</h2>
+        <div class="languages" role="group" aria-label="Sample language">
+          <button type="button" data-lang="en" aria-pressed="true">English</button>
+          <button type="button" data-lang="zh" aria-pressed="false" lang="zh">中文</button>
+        </div>
+      </div>
+      <div id="studio" class="studio" hidden>
+        <aside class="shelf" aria-labelledby="sample-heading">
+          <h3 id="sample-heading">Choose a sample</h3>
+          <div id="sample-list" class="sample-list"></div>
+        </aside>
+        <article id="comparison" class="comparison" aria-label="Audio comparison"></article>
+      </div>
+      <noscript><p>Enable JavaScript to browse and play the audio examples.</p></noscript>
+      <p class="note">These examples were selected from <a href="https://github.com/BytedanceSpeech/seed-tts-eval">Seed-TTS Eval</a> for high speaker similarity and zero measured transcription errors in both versions. The reference recording provides the voice and has its own transcript.</p>
+    </section>
+
+    <section class="cpu wrap" id="cpu" aria-labelledby="cpu-heading">
+      <h2 id="cpu-heading">Streaming on CPU</h2>
+      <p class="cpu-intro">The PyTorch and ONNX measurements below report the time to the first server-side PCM chunk and the real-time factor (RTF), which is generation time divided by delivered audio duration.</p>
+      <table class="cpu-table">
+        <caption>PyTorch paper benchmark · 109 matched English and Mandarin requests</caption>
+        <thead>
+          <tr><th scope="col">Model</th><th scope="col">RTF</th><th scope="col">Median TTFA</th><th scope="col">95th-percentile TTFA</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">8 steps</th><td>0.669</td><td>467 ms</td><td>525 ms</td></tr>
+          <tr><th scope="row">4 steps (DMD)</th><td>0.274</td><td>199 ms</td><td>216 ms</td></tr>
+        </tbody>
+      </table>
+      <p class="note">PyTorch FP32 on four physical Intel Xeon Gold 6326 cores, with one request at a time and five warm-up requests. Reference audio was registered before timing.</p>
+
+      <div class="onnx-results" aria-labelledby="onnx-heading">
+        <h3 id="onnx-heading">ONNX Runtime benchmark</h3>
+        <fieldset class="registration-control" aria-controls="onnx-table">
+          <legend>Reference audio registration</legend>
+          <label><input type="radio" name="registration" value="excluded" checked> Excluded</label>
+          <label><input type="radio" name="registration" value="included"> Included</label>
+        </fieldset>
+        <table class="cpu-table" id="onnx-table">
+          <caption>ONNX Runtime · <span class="reg-excluded">reference registered before timing</span><span class="reg-included">reference registration included in timing</span></caption>
+          <thead>
+            <tr><th scope="col">Model</th><th scope="col">RTF</th><th scope="col">Median TTFA</th><th scope="col">95th-percentile TTFA</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">8 steps</th>
+              <td><span class="reg-excluded">0.5878</span><span class="reg-included">0.6573</span></td>
+              <td><span class="reg-excluded">441.7 ms</span><span class="reg-included">787.0 ms</span></td>
+              <td><span class="reg-excluded">520.1 ms</span><span class="reg-included">1,032.6 ms</span></td>
+            </tr>
+            <tr>
+              <th scope="row">4 steps (DMD)</th>
+              <td><span class="reg-excluded">0.1995</span><span class="reg-included">0.2687</span></td>
+              <td><span class="reg-excluded">178.9 ms</span><span class="reg-included">532.7 ms</span></td>
+              <td><span class="reg-excluded">217.9 ms</span><span class="reg-included">726.7 ms</span></td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="note">Choose Excluded when comparing requests with reusable reference features already prepared. Included counts reference preparation for each request.</p>
+      </div>
+
+      <div class="method" id="method" aria-labelledby="method-heading">
+        <div>
+          <h3 id="method-heading">How LeanTTS streams</h3>
+          <p>LeanTTS uses the reference voice, target text, and earlier speech to generate each new chunk.</p>
+        </div>
+        <figure class="streaming-figure" aria-describedby="stream-caption">
+          <div class="stream-controls">
+            <button type="button" id="stream-toggle" hidden>Play animation</button>
+            <button type="button" id="stream-replay" hidden>Restart</button>
+          </div>
+          <div class="timeline" aria-hidden="true" hidden>
+            <div class="timeline-labels"><span>Generation</span><span>Playback</span></div>
+            <div class="timeline-plot">
+              <div class="timeline-track generation-track"></div>
+              <div class="timeline-track playback-track"></div>
+              <div class="timeline-playhead" hidden></div>
+            </div>
+            <div class="timeline-axis"><span>Time</span></div>
+          </div>
+          <p class="stream-status" aria-live="polite" hidden></p>
+          <figcaption id="stream-caption">Playback starts when the first chunk is decoded, while generation continues. This silent animation illustrates the sequence rather than measured latency.</figcaption>
+        </figure>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap"><a href="#top" class="brand">LeanTTS</a><a href="#top">Back to top ↑</a></footer>
+</body>
+</html>
